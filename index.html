@@ -51,7 +51,7 @@
         .game-tab:disabled { opacity: 0.4; cursor: not-allowed; }
         .game-section { display: none; flex-grow: 1; }
         .game-section.active { display: block; }
-        body.quiz-open .controls-bar { display: none; }
+        body.quiz-open .controls-bar, body.mods-open .controls-bar, body.mods-open .game-tabs { display: none; }
         body.legacy-open .evrima-only { display: none !important; }
 
         .tab-container { display: flex; gap: 10px; margin: 0 auto 20px; max-width: 1220px; width: 100%; }
@@ -359,6 +359,27 @@
         body.dark-mode .game-tab:not(.active), body.dark-mode .server-button { background: #080c0a; border-color: #142219; }
         body.dark-mode .site-tagline { color: #5f7d6a; }
 
+        /* Mods tab */
+        .mods-container { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+        .mods-container .quiz-container { width: 100%; margin: 0; text-align: left; }
+        .mods-container h2 { font-family: 'Lilita One', 'Century Gothic', sans-serif; font-weight: normal; letter-spacing: 2px; font-size: 24px; color: #ffffff; text-transform: uppercase; margin-bottom: 10px; }
+        .mods-container h3 { font-family: 'Lilita One', 'Century Gothic', sans-serif; font-weight: normal; letter-spacing: 1px; font-size: 17px; color: #a5d6b8; margin: 16px 0 6px; }
+        .mods-container p, .mods-container li { font-size: 14px; line-height: 1.5; }
+        .mods-container ul, .mods-container ol { padding-left: 22px; }
+        .mods-container code { background: #0f1a14; border: 1px solid #2b4a35; border-radius: 4px; padding: 2px 6px; font-family: Consolas, monospace; font-size: 13px; color: #4ade80; overflow-wrap: anywhere; }
+        .mods-btn { display: inline-block; background: linear-gradient(180deg, #34b862 0%, #1f8549 100%); border: 1px solid #4ade80; color: #ffffff; padding: 10px 24px; font-family: 'Lilita One', 'Century Gothic', sans-serif; font-size: 17px; letter-spacing: 1px; border-radius: 8px; cursor: pointer; text-decoration: none; text-transform: uppercase; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25); text-shadow: 0 2px 0 rgba(0, 0, 0, 0.3); margin-top: 12px; }
+        .mods-btn:hover:not(:disabled) { background: linear-gradient(180deg, #3cc96d 0%, #23934f 100%); }
+        .mods-btn:disabled { opacity: 0.5; cursor: not-allowed; filter: grayscale(0.5); }
+        .mods-btn.small { font-size: 14px; padding: 6px 14px; margin-top: 0; }
+        .mods-note { color: #8fb59d; font-style: italic; }
+        .mods-file { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 0; border-top: 1px solid #2b4a35; }
+        .mods-file-name { font-weight: bold; color: #ffffff; flex: 1 1 200px; overflow-wrap: anywhere; }
+        .mods-file-size { color: #8fb59d; min-width: 70px; }
+        .mods-file-sha { display: inline-flex; align-items: center; gap: 6px; }
+        .mods-copy { background: #142318; border: 1px solid #2b4a35; color: #8fb59d; border-radius: 4px; padding: 3px 8px; font-family: inherit; font-size: 12px; font-weight: bold; cursor: pointer; }
+        .mods-copy:hover { color: #ffffff; border-color: #4ade80; }
+        body.dark-mode .mods-container .quiz-container { background: rgba(6, 11, 8, 0.92); border-color: #142219; }
+
         @media (max-width: 768px) {
             .site-title { font-size: 32px; gap: 10px; letter-spacing: 2px; }
             .site-logo { height: 37px; }
@@ -511,6 +532,7 @@
 <div class="tab-container">
     <button class="tab-btn active" id="tab-soundboard" data-i18n="tabSoundboard">Soundboard</button>
     <button class="tab-btn" id="tab-quiz" data-i18n="tabQuiz">Training Quiz</button>
+    <button class="tab-btn" id="tab-mods" data-i18n="tabMods">Mods</button>
 </div>
 
 <div class="controls-bar">
@@ -640,12 +662,41 @@
     </div>
 </div>
 
+<!-- Legacy mods: auto updater (coming soon) and manual downloads from the signed update list -->
+<div id="mods-view" class="view-section">
+    <div class="mods-container">
+        <div class="quiz-container">
+            <h2 data-i18n="updTitle">Auto Updater</h2>
+            <p data-i18n="updText">A small Windows program that keeps your Legacy mods in step with the servers.</p>
+            <ul>
+                <li data-i18n="updOptIn">Opt-in: nothing changes unless you install it.</li>
+                <li data-i18n="updSource">Its source code is public.</li>
+                <li data-i18n="updSigned">It only installs files signed with our key.</li>
+                <li data-i18n="updNoLogin">It never asks for a login.</li>
+            </ul>
+            <!-- To switch the download on: put the installer's address in data-url -->
+            <button class="mods-btn" id="updaterBtn" data-url="" disabled data-i18n="updSoon">Download - coming soon</button>
+        </div>
+        <div class="quiz-container">
+            <h2 data-i18n="dlTitle">Manual Downloads</h2>
+            <h3 data-i18n="dlHowTo">How to install</h3>
+            <ol>
+                <li data-i18n="dlStep1">Download each .pak and its matching .sig file.</li>
+                <li><span data-i18n="dlStep2">Copy both into this folder of your The Isle Legacy install:</span> <code>TheIsle\Content\Paks\~mods\</code></li>
+                <li data-i18n="dlStep3">Create the ~mods folder if it is not there, then restart the game.</li>
+            </ol>
+            <h3 id="modsRelease"></h3>
+            <div id="modsFiles"><p class="mods-note" data-i18n="dlLoading">Checking for the latest release...</p></div>
+        </div>
+    </div>
+</div>
+
 <div class="bug-report">
     <span data-i18n="bugReport" data-i18n-handle="@Supersolarve">If You Find A Bug, Please Contact <span class="highlight">@Supersolarve</span> On Discord</span>
 </div>
 
 <!-- Bump ?v= whenever lang.js changes so browsers and Cloudflare fetch the new copy -->
-<script src="lang.js?v=3"></script>
+<script src="lang.js?v=4"></script>
 <script>
     const dinos = {
         herbs: ["Diablo", "Dryo", "Hypsi", "Kentro", "Maia", "Pachy", "Stego", "Tenno", "Trike"],
@@ -687,6 +738,7 @@
         mainGrid: document.getElementById('main-grid'),
         tabSoundboard: document.getElementById('tab-soundboard'),
         tabQuiz: document.getElementById('tab-quiz'),
+        tabMods: document.getElementById('tab-mods'),
         stopBtn: document.getElementById('stopBtn'),
         gameEvrima: document.getElementById('game-evrima'),
         gameLegacy: document.getElementById('game-legacy'),
@@ -773,6 +825,7 @@
         langSelect.value = code;
         if (code !== 'pirate') saveSetting('lang', code); // Pirate lasts only for this visit
         applyLanguage();
+        renderMods();
         rebuildBoards();
         applyQuizConfig();
     }
@@ -833,10 +886,15 @@
         const onQuiz = currentTab === 'quiz';
         DOM.gameEvrima.classList.toggle('active', currentGame === 'evrima');
         DOM.gameLegacy.classList.toggle('active', currentGame === 'legacy');
-        DOM.tabSoundboard.classList.toggle('active', !onQuiz);
+        const onMods = currentTab === 'mods', onBoard = currentTab === 'soundboard';
+        DOM.tabSoundboard.classList.toggle('active', onBoard);
         DOM.tabQuiz.classList.toggle('active', onQuiz);
-        document.getElementById('evrima-game').classList.toggle('active', !onQuiz && currentGame === 'evrima');
-        document.getElementById('legacy-game').classList.toggle('active', !onQuiz && currentGame === 'legacy');
+        DOM.tabMods.classList.toggle('active', onMods);
+        document.getElementById('evrima-game').classList.toggle('active', onBoard && currentGame === 'evrima');
+        document.getElementById('legacy-game').classList.toggle('active', onBoard && currentGame === 'legacy');
+        document.getElementById('mods-view').classList.toggle('active', onMods);
+        document.body.classList.toggle('mods-open', onMods);
+        if (onMods) loadMods();
         document.getElementById('quiz-view').classList.toggle('active', onQuiz);
         document.body.classList.toggle('legacy-open', currentGame === 'legacy');
         document.body.classList.toggle('quiz-open', onQuiz);
@@ -851,6 +909,78 @@
     }
     DOM.tabSoundboard.addEventListener('click', () => switchTab('soundboard'));
     DOM.tabQuiz.addEventListener('click', () => switchTab('quiz'));
+    DOM.tabMods.addEventListener('click', () => switchTab('mods'));
+
+    // Mods tab: update.json is the signed list the auto updater reads too (format: release, files[{name, size, sha256}]).
+    const UPDATES_BASE = 'https://updates.dinocalls.com/1.8/';
+    let modsDoc, modsLoading = false;
+    async function loadMods() {
+        if (modsDoc !== undefined || modsLoading) return;
+        modsLoading = true;
+        try {
+            const r = await fetch(UPDATES_BASE + 'update.json', { cache: 'no-cache', signal: AbortSignal.timeout(10000) });
+            const doc = r.ok ? await r.json() : null;
+            const okFile = f => f && typeof f.name === 'string' && /^[\w.+-]+$/.test(f.name) && /^[0-9a-f]{64}$/.test(f.sha256) && Number.isFinite(f.size);
+            modsDoc = doc && Array.isArray(doc.files) && doc.files.length && doc.files.every(okFile) ? doc : null;
+        } catch (e) {
+            modsDoc = null; // host not set up yet, offline or blocked: same friendly message
+        }
+        modsLoading = false;
+        renderMods();
+    }
+    function fmtSize(n) {
+        return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
+    }
+    function renderMods() {
+        const box = document.getElementById('modsFiles'), head = document.getElementById('modsRelease');
+        if (modsDoc === undefined) return; // still loading: the static "checking" line stays
+        if (!modsDoc) {
+            head.textContent = '';
+            const p = document.createElement('p');
+            p.className = 'mods-note';
+            p.textContent = t('dlNone');
+            box.replaceChildren(p);
+            return;
+        }
+        head.textContent = t('dlRelease', { name: String(modsDoc.release ?? '') });
+        box.replaceChildren(...modsDoc.files.map(f => {
+            const row = document.createElement('div');
+            row.className = 'mods-file';
+            const name = document.createElement('span');
+            name.className = 'mods-file-name';
+            name.textContent = f.name;
+            const size = document.createElement('span');
+            size.className = 'mods-file-size';
+            size.textContent = fmtSize(f.size);
+            const sha = document.createElement('span');
+            sha.className = 'mods-file-sha';
+            const code = document.createElement('code');
+            code.textContent = f.sha256.slice(0, 12) + '…';
+            code.title = 'SHA-256 ' + f.sha256;
+            const copy = document.createElement('button');
+            copy.className = 'mods-copy';
+            copy.textContent = t('dlCopy');
+            copy.title = t('dlCopyTitle');
+            copy.addEventListener('click', () => navigator.clipboard.writeText(f.sha256).then(() => {
+                copy.textContent = t('dlCopied');
+                setTimeout(() => { copy.textContent = t('dlCopy'); }, 1500);
+            }, () => prompt(t('dlCopyTitle'), f.sha256))); // clipboard blocked: show the hash to copy by hand
+            sha.append(code, copy);
+            const dl = document.createElement('a');
+            dl.className = 'mods-btn small';
+            dl.href = UPDATES_BASE + 'files/' + f.sha256 + '/' + encodeURIComponent(f.name);
+            dl.download = f.name;
+            dl.textContent = t('dlDownload');
+            row.append(name, size, sha, dl);
+            return row;
+        }));
+    }
+    const updaterBtn = document.getElementById('updaterBtn');
+    if (updaterBtn.dataset.url) {
+        updaterBtn.disabled = false;
+        updaterBtn.dataset.i18n = 'updDownload';
+        updaterBtn.addEventListener('click', () => { location.href = updaterBtn.dataset.url; });
+    }
 
     function switchGame(game) {
         if (isQuizActive) return;
@@ -1197,6 +1327,7 @@
     function setQuizLock(locked) {
         isQuizActive = locked;
         DOM.tabSoundboard.disabled = locked;
+        DOM.tabMods.disabled = locked;
         DOM.gameEvrima.disabled = locked;
         DOM.gameLegacy.disabled = locked;
     }
