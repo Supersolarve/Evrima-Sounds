@@ -406,6 +406,7 @@
         .mods-file-sha { display: inline-flex; align-items: center; gap: 6px; }
         /* The whole hash is in the text, cut short on screen; one click selects all of it for copying */
         .mods-file-sha code { display: inline-block; box-sizing: content-box; width: 13ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; user-select: all; -webkit-user-select: all; cursor: text; }
+        .mods-file-sha.full { flex: 1 1 100%; order: 1; } .mods-file-sha.full code { width: auto; white-space: normal; word-break: break-all; } /* clicked: the whole hash on its own line */
         .mods-copy { background: #142318; border: 1px solid #2b4a35; color: #8fb59d; border-radius: 4px; padding: 3px 8px; font-family: inherit; font-size: 12px; font-weight: bold; cursor: pointer; }
         .mods-copy:hover { color: #ffffff; border-color: #4ade80; }
         body.dark-mode .mods-container .quiz-container { background: rgba(6, 11, 8, 0.92); border-color: #142219; }
@@ -967,6 +968,9 @@
             const code = document.createElement('code');
             code.textContent = f.sha256;
             code.title = 'SHA-256 ' + f.sha256;
+            code.tabIndex = 0; // focusable, so a click elsewhere (blur) shrinks it back
+            code.addEventListener('click', () => { sha.classList.add('full'); getSelection().selectAllChildren(code); });
+            code.addEventListener('blur', () => sha.classList.remove('full'));
             const copy = document.createElement('button');
             copy.className = 'mods-copy';
             copy.textContent = t('dlCopy');
