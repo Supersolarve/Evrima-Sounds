@@ -368,10 +368,10 @@
         .mods-container ul, .mods-container ol { padding-left: 22px; }
         .mods-container code { background: #0f1a14; border: 1px solid #2b4a35; border-radius: 4px; padding: 2px 6px; font-family: Consolas, monospace; font-size: 13px; color: #4ade80; overflow-wrap: anywhere; }
         .mods-btn { display: inline-block; background: linear-gradient(180deg, #34b862 0%, #1f8549 100%); border: 1px solid #4ade80; color: #ffffff; padding: 10px 24px; font-family: 'Lilita One', 'Century Gothic', sans-serif; font-size: 17px; letter-spacing: 1px; border-radius: 8px; cursor: pointer; text-decoration: none; text-transform: uppercase; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25); text-shadow: 0 2px 0 rgba(0, 0, 0, 0.3); margin-top: 12px; }
-        .mods-btn:hover:not(:disabled) { background: linear-gradient(180deg, #3cc96d 0%, #23934f 100%); }
-        .mods-btn:disabled { opacity: 0.5; cursor: not-allowed; filter: grayscale(0.5); }
+        .mods-btn:hover { background: linear-gradient(180deg, #3cc96d 0%, #23934f 100%); }
         .mods-btn.small { font-size: 14px; padding: 6px 14px; margin-top: 0; }
-        .mods-note { color: #8fb59d; font-style: italic; }
+        .mods-version { font-size: 15px; color: #8fb59d; letter-spacing: 1px; }
+        .mods-container h2 + p { margin-bottom: 6px; }
         .mods-file { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 0; border-top: 1px solid #2b4a35; }
         .mods-file-name { font-weight: bold; color: #ffffff; flex: 1 1 200px; overflow-wrap: anywhere; }
         .mods-file-size { color: #8fb59d; min-width: 70px; }
@@ -662,31 +662,19 @@
     </div>
 </div>
 
-<!-- Legacy mods: auto updater (coming soon) and manual downloads from the signed update list -->
+<!-- Legacy mods: files served from this site's mods/ folder (listed in MOD_FILES below) -->
 <div id="mods-view" class="view-section">
     <div class="mods-container">
         <div class="quiz-container">
-            <h2 data-i18n="updTitle">Auto Updater</h2>
-            <p data-i18n="updText">A small Windows program that keeps your Legacy mods in step with the servers.</p>
-            <ul>
-                <li data-i18n="updOptIn">Opt-in: nothing changes unless you install it.</li>
-                <li data-i18n="updSource">Its source code is public.</li>
-                <li data-i18n="updSigned">It only installs files signed with our key.</li>
-                <li data-i18n="updNoLogin">It never asks for a login.</li>
-            </ul>
-            <!-- To switch the download on: put the installer's address in data-url -->
-            <button class="mods-btn" id="updaterBtn" data-url="" disabled data-i18n="updSoon">Download - coming soon</button>
-        </div>
-        <div class="quiz-container">
-            <h2 data-i18n="dlTitle">Manual Downloads</h2>
+            <h2>Quick Join <span class="mods-version">V1.3</span></h2>
+            <p data-i18n="qjText">Adds a Quick Join bar to The Isle Legacy's server list.</p>
+            <div id="modsFiles"></div>
             <h3 data-i18n="dlHowTo">How to install</h3>
             <ol>
-                <li data-i18n="dlStep1">Download each .pak and its matching .sig file.</li>
+                <li data-i18n="dlStep1">Download both files: the .pak and its matching .sig.</li>
                 <li><span data-i18n="dlStep2">Copy both into this folder of your The Isle Legacy install:</span> <code>TheIsle\Content\Paks\~mods\</code></li>
-                <li data-i18n="dlStep3">Create the ~mods folder if it is not there, then restart the game.</li>
+                <li data-i18n="dlStep3">Create the ~mods folder if it is not there. Keep both file names exactly as they are, then restart the game.</li>
             </ol>
-            <h3 id="modsRelease"></h3>
-            <div id="modsFiles"><p class="mods-note" data-i18n="dlLoading">Checking for the latest release...</p></div>
         </div>
     </div>
 </div>
@@ -894,7 +882,6 @@
         document.getElementById('legacy-game').classList.toggle('active', onBoard && currentGame === 'legacy');
         document.getElementById('mods-view').classList.toggle('active', onMods);
         document.body.classList.toggle('mods-open', onMods);
-        if (onMods) loadMods();
         document.getElementById('quiz-view').classList.toggle('active', onQuiz);
         document.body.classList.toggle('legacy-open', currentGame === 'legacy');
         document.body.classList.toggle('quiz-open', onQuiz);
@@ -911,39 +898,17 @@
     DOM.tabQuiz.addEventListener('click', () => switchTab('quiz'));
     DOM.tabMods.addEventListener('click', () => switchTab('mods'));
 
-    // Mods tab: update.json is the signed list the auto updater reads too (format: release, files[{name, size, sha256}]).
-    const UPDATES_BASE = 'https://updates.dinocalls.com/1.8/';
-    let modsDoc, modsLoading = false;
-    async function loadMods() {
-        if (modsDoc !== undefined || modsLoading) return;
-        modsLoading = true;
-        try {
-            const r = await fetch(UPDATES_BASE + 'update.json', { cache: 'no-cache', signal: AbortSignal.timeout(10000) });
-            const doc = r.ok ? await r.json() : null;
-            const okFile = f => f && typeof f.name === 'string' && /^[\w.+-]+$/.test(f.name) && /^[0-9a-f]{64}$/.test(f.sha256) && Number.isFinite(f.size);
-            modsDoc = doc && Array.isArray(doc.files) && doc.files.length && doc.files.every(okFile) ? doc : null;
-        } catch (e) {
-            modsDoc = null; // host not set up yet, offline or blocked: same friendly message
-        }
-        modsLoading = false;
-        renderMods();
-    }
+    // Mods tab: each file lives in mods/; size and SHA-256 must match the file (check after replacing one).
+    const MOD_FILES = [
+        { name: 'Quick_Connect_V1.3_P.pak', size: 1564508, sha256: '2c814ba1486a2df14f80ef736cd9849bccd80c39be3edeabb299ece7680b06e7' },
+        { name: 'Quick_Connect_V1.3_P.sig', size: 1302376, sha256: '78d4cc965897cc37bde5b8e32b5606f0c452096fb559840b4f6d89a5a5191feb' }
+    ];
     function fmtSize(n) {
-        return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
+        return n >= 1048576 ? (n / 1048576).toFixed(2) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
     }
     function renderMods() {
-        const box = document.getElementById('modsFiles'), head = document.getElementById('modsRelease');
-        if (modsDoc === undefined) return; // still loading: the static "checking" line stays
-        if (!modsDoc) {
-            head.textContent = '';
-            const p = document.createElement('p');
-            p.className = 'mods-note';
-            p.textContent = t('dlNone');
-            box.replaceChildren(p);
-            return;
-        }
-        head.textContent = t('dlRelease', { name: String(modsDoc.release ?? '') });
-        box.replaceChildren(...modsDoc.files.map(f => {
+        const box = document.getElementById('modsFiles');
+        box.replaceChildren(...MOD_FILES.map(f => {
             const row = document.createElement('div');
             row.className = 'mods-file';
             const name = document.createElement('span');
@@ -968,19 +933,14 @@
             sha.append(code, copy);
             const dl = document.createElement('a');
             dl.className = 'mods-btn small';
-            dl.href = UPDATES_BASE + 'files/' + f.sha256 + '/' + encodeURIComponent(f.name);
+            dl.href = 'mods/' + encodeURIComponent(f.name);
             dl.download = f.name;
             dl.textContent = t('dlDownload');
             row.append(name, size, sha, dl);
             return row;
         }));
     }
-    const updaterBtn = document.getElementById('updaterBtn');
-    if (updaterBtn.dataset.url) {
-        updaterBtn.disabled = false;
-        updaterBtn.dataset.i18n = 'updDownload';
-        updaterBtn.addEventListener('click', () => { location.href = updaterBtn.dataset.url; });
-    }
+    renderMods();
 
     function switchGame(game) {
         if (isQuizActive) return;
