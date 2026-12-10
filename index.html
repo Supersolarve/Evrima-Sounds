@@ -324,7 +324,9 @@
         /* Title */
         .site-header { text-align: center; margin: 4px auto 16px; max-width: 1220px; width: 100%; }
         .site-title { font-family: 'Lilita One', 'Century Gothic', sans-serif; font-weight: normal; font-size: 46px; letter-spacing: 3px; line-height: 1; text-transform: uppercase; display: inline-flex; align-items: center; gap: 14px;
-            filter: drop-shadow(0 3px 0 #0b2414) drop-shadow(0 0 18px rgba(74, 222, 128, 0.25)); }
+            filter: drop-shadow(0 3px 0 #0b2414) drop-shadow(0 0 18px rgba(74, 222, 128, 0.25)); animation: title-glow 4s ease-in-out infinite; }
+        @keyframes title-glow { 50% { filter: drop-shadow(0 3px 0 #0b2414) drop-shadow(0 0 28px rgba(74, 222, 128, 0.6)); } }
+        @media (prefers-reduced-motion: reduce) { .site-title { animation: none; } }
         /* Gradient only on the text, so the skull logo keeps its own colour */
         .title-text { background: linear-gradient(180deg, #d9f99d 0%, #86efac 45%, #22c55e 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
         .site-logo { height: 50px; width: auto; flex-shrink: 0; transition: transform 0.2s ease; touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; user-select: none; }
