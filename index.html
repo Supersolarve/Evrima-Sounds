@@ -51,8 +51,9 @@
         .game-tab:disabled { opacity: 0.4; cursor: not-allowed; }
         .game-section { display: none; flex-grow: 1; }
         .game-section.active { display: block; }
-        body.quiz-open .controls-bar, body.mods-open .controls-bar, body.mods-open .game-tabs { display: none; }
+        body.quiz-open .controls-bar, body.mods-open .controls-bar { display: none; }
         body.legacy-open .evrima-only { display: none !important; }
+        body:not(.legacy-open) .legacy-only { display: none !important; }
 
         .tab-container { display: flex; gap: 10px; margin: 0 auto 20px; max-width: 1220px; width: 100%; }
         .tab-btn { background-color: #141d19; border: 1px solid #23332c; color: #728f80; padding: 10px 20px; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 1px; }
@@ -551,7 +552,7 @@
 <div class="tab-container">
     <button class="tab-btn active" id="tab-soundboard" data-i18n="tabSoundboard">Soundboard</button>
     <button class="tab-btn" id="tab-quiz" data-i18n="tabQuiz">Training Quiz</button>
-    <button class="tab-btn" id="tab-mods" data-i18n="tabMods">Mods</button>
+    <button class="tab-btn legacy-only" id="tab-mods" data-i18n="tabMods">Mods</button>
 </div>
 
 <div class="controls-bar">
@@ -984,6 +985,7 @@
     function switchGame(game) {
         if (isQuizActive) return;
         currentGame = game;
+        if (game !== 'legacy' && currentTab === 'mods') currentTab = 'soundboard'; // Mods is Legacy-only
         stopAudio();
         if (game === 'legacy') loadLegacy();
         resetQuizUI();
