@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dino Calls | Noobz</title>
-    <meta name="description" content="A community soundboard for The Isle with Evrima and Legacy dinosaur calls, a training quiz, and Noobz server links.">
+    <meta name="description" content="A community soundboard for The Isle with Evrima and Legacy dinosaur calls, a training quiz, Legacy mods, and Noobz server links.">
     <link rel="canonical" href="https://dinocalls.com/">
     <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
     <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
@@ -12,15 +12,15 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://dinocalls.com/">
     <meta property="og:title" content="Dino Calls | Noobz">
-    <meta property="og:description" content="A community soundboard for The Isle with Evrima and Legacy dinosaur calls, a training quiz, and Noobz server links.">
-    <meta property="og:image" content="https://dinocalls.com/og-image.png?v=2">
+    <meta property="og:description" content="A community soundboard for The Isle with Evrima and Legacy dinosaur calls, a training quiz, Legacy mods, and Noobz server links.">
+    <meta property="og:image" content="https://dinocalls.com/og-image.png?v=3">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Dino Calls by Noobz">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Dino Calls | Noobz">
-    <meta name="twitter:description" content="A community soundboard for The Isle with Evrima and Legacy dinosaur calls, a training quiz, and Noobz server links.">
-    <meta name="twitter:image" content="https://dinocalls.com/og-image.png?v=2">
+    <meta name="twitter:description" content="A community soundboard for The Isle with Evrima and Legacy dinosaur calls, a training quiz, Legacy mods, and Noobz server links.">
+    <meta name="twitter:image" content="https://dinocalls.com/og-image.png?v=3">
     <style>
         /* Global Theme */
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -333,6 +333,7 @@
         @keyframes chomp { 50% { transform: scale(0.85); } }
         .site-tagline { margin-top: 6px; color: #8fb59d; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; }
         .site-tagline .dot { color: #4ade80; margin: 0 6px; }
+        .site-tagline > span:not(.dot) { white-space: nowrap; } /* a narrow screen breaks the line only after a dot */
 
         /* Mossy panels */
         .discord-banner, .controls-bar, .column-wrapper, .quiz-container {
@@ -528,7 +529,7 @@
         <img class="site-logo" src="logo.png" width="185" height="160" alt="" draggable="false">
         <span class="title-text">Dino Calls</span>
     </h1>
-    <p class="site-tagline"><span data-i18n="tagline">The Isle Soundboard</span><span class="dot">•</span>Evrima &amp; Legacy</p>
+    <p class="site-tagline"><span data-i18n="tagline">The Isle Soundboard</span><span class="dot">•</span><wbr><span>Evrima &amp; Legacy</span><span class="dot">•</span><wbr><span data-i18n="taglineMods">Legacy Mods</span></p>
     <label class="lang-picker"><span class="lang-globe" aria-hidden="true">🌐</span><span class="sr-only" data-i18n="language">Language</span><select id="langSelect"></select></label>
 </header>
 
@@ -704,7 +705,7 @@
             </div>
             <p data-i18n="qjText">Adds a Quick Join bar to The Isle Legacy's server list.</p>
             <div id="modsFiles"></div>
-            <h3 data-i18n="dlHowTo">How to install</h3>
+            <h3 data-i18n="dlHowTo">How to Install</h3>
             <ol>
                 <li data-i18n="dlStep1">Download both files: the .pak and its matching .sig.</li>
                 <li><span data-i18n="dlStep2">Copy both into this folder of your The Isle Legacy install:</span> <code>TheIsle\Content\Paks\~mods\</code></li>
@@ -719,7 +720,7 @@
 </div>
 
 <!-- Bump ?v= whenever lang.js changes so browsers and Cloudflare fetch the new copy -->
-<script src="lang.js?v=4"></script>
+<script src="lang.js?v=5"></script>
 <script>
     const dinos = {
         herbs: ["Diablo", "Dryo", "Hypsi", "Kentro", "Maia", "Pachy", "Stego", "Tenno", "Trike"],
@@ -937,8 +938,8 @@
 
     // Mods tab: each file lives in mods/; size and SHA-256 must match the file (check after replacing one).
     const MOD_FILES = [
-        { name: 'Quick_Connect_V1.3_P.pak', size: 1564508, sha256: '2c814ba1486a2df14f80ef736cd9849bccd80c39be3edeabb299ece7680b06e7' },
-        { name: 'Quick_Connect_V1.3_P.sig', size: 1302376, sha256: '78d4cc965897cc37bde5b8e32b5606f0c452096fb559840b4f6d89a5a5191feb' }
+        { name: 'Quick_Join_V1.3_P.pak', size: 1564508, sha256: '2c814ba1486a2df14f80ef736cd9849bccd80c39be3edeabb299ece7680b06e7' },
+        { name: 'Quick_Join_V1.3_P.sig', size: 1302376, sha256: '78d4cc965897cc37bde5b8e32b5606f0c452096fb559840b4f6d89a5a5191feb' }
     ];
     function fmtSize(n) {
         return n >= 1048576 ? (n / 1048576).toFixed(2) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';

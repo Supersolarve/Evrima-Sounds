@@ -11,7 +11,7 @@ window.I18N = {
     strings: {
         en: {
             language: 'Language',
-            tagline: 'The Isle Soundboard',
+            tagline: 'The Isle Soundboard', taglineMods: "Legacy Mods",
             discordText: 'Looking for a pack or need help with The Isle?',
             discordJoin: 'Join discord.gg/Noobz',
             srvEvrima: 'Noobz Evrima Server', srvSoon: 'Coming soon - updates on Discord', srvSoonTitle: 'Server IP will be announced on Discord',
@@ -43,7 +43,7 @@ window.I18N = {
             bugReport: 'If You Find A Bug, Please Contact {handle} On Discord',
             tabMods: "Mods",
             qjText: "Adds a Quick Join bar to The Isle Legacy's server list: star your favorite servers to pin them, rejoin your last server, see your recent servers and which servers your friends are on. The list's filters also work instantly.",
-            dlHowTo: "How to install",
+            dlHowTo: "How to Install",
             dlStep1: "Download both files: the .pak and its matching .sig.",
             dlStep2: "Copy both into this folder of your The Isle Legacy install:",
             dlStep3: "Create the ~mods folder if it is not there. Keep both file names exactly as they are, then restart the game.",
@@ -57,7 +57,7 @@ window.I18N = {
         },
         es: {
             language: 'Idioma',
-            tagline: 'Sonidos de The Isle',
+            tagline: 'Sonidos de The Isle', taglineMods: "Mods de Legacy",
             discordText: '¿Buscas una manada o necesitas ayuda con The Isle?',
             discordJoin: 'Únete a discord.gg/Noobz',
             srvEvrima: 'Servidor Evrima de Noobz', srvSoon: 'Próximamente - novedades en Discord', srvSoonTitle: 'La IP del servidor se anunciará en Discord',
@@ -103,7 +103,7 @@ window.I18N = {
         },
         pt: {
             language: 'Idioma',
-            tagline: 'Sons de The Isle',
+            tagline: 'Sons de The Isle', taglineMods: "Mods de Legacy",
             discordText: 'Procurando um bando ou precisa de ajuda com The Isle?',
             discordJoin: 'Entre em discord.gg/Noobz',
             srvEvrima: 'Servidor Evrima da Noobz', srvSoon: 'Em breve - novidades no Discord', srvSoonTitle: 'O IP do servidor será anunciado no Discord',
@@ -149,7 +149,7 @@ window.I18N = {
         },
         fr: {
             language: 'Langue',
-            tagline: 'Soundboard de The Isle',
+            tagline: 'Soundboard de The Isle', taglineMods: "Mods Legacy",
             discordText: "Tu cherches une meute ou de l'aide sur The Isle ?",
             discordJoin: 'Rejoindre discord.gg/Noobz',
             srvEvrima: 'Serveur Evrima Noobz', srvSoon: 'Bientôt - infos sur Discord', srvSoonTitle: "L'IP du serveur sera annoncée sur Discord",
@@ -195,7 +195,7 @@ window.I18N = {
         },
         de: {
             language: 'Sprache',
-            tagline: 'The Isle Soundboard',
+            tagline: 'The Isle Soundboard', taglineMods: "Legacy-Mods",
             discordText: 'Suchst du ein Rudel oder Hilfe zu The Isle?',
             discordJoin: 'discord.gg/Noobz beitreten',
             srvEvrima: 'Noobz Evrima-Server', srvSoon: 'Demnächst - Infos auf Discord', srvSoonTitle: 'Die Server-IP wird auf Discord bekannt gegeben',
@@ -241,7 +241,7 @@ window.I18N = {
         },
         ru: {
             language: 'Язык',
-            tagline: 'Саундборд The Isle',
+            tagline: 'Саундборд The Isle', taglineMods: "Моды Legacy",
             discordText: 'Ищешь стаю или нужна помощь с The Isle?',
             discordJoin: 'Вступить: discord.gg/Noobz',
             srvEvrima: 'Сервер Noobz Evrima', srvSoon: 'Скоро - новости в Discord', srvSoonTitle: 'IP сервера объявят в Discord',
@@ -287,7 +287,7 @@ window.I18N = {
         },
         pl: {
             language: 'Język',
-            tagline: 'Soundboard The Isle',
+            tagline: 'Soundboard The Isle', taglineMods: "Mody Legacy",
             discordText: 'Szukasz watahy albo pomocy z The Isle?',
             discordJoin: 'Dołącz: discord.gg/Noobz',
             srvEvrima: 'Serwer Evrima Noobz', srvSoon: 'Wkrótce - info na Discordzie', srvSoonTitle: 'IP serwera zostanie ogłoszone na Discordzie',
