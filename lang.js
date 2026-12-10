@@ -50,7 +50,10 @@ window.I18N = {
             dlCopy: "Copy",
             dlCopyTitle: "Copy the full SHA-256",
             dlCopied: "Copied!",
-            dlDownload: "Download"
+            dlDownload: "Download",
+            shotsBtn: "Show screenshots",
+            shotsList: "Quick Join bar in the game's server list, with starred favorite servers",
+            shotsDetails: "Server Details panel of a picked server"
         },
         es: {
             language: 'Idioma',
@@ -93,7 +96,10 @@ window.I18N = {
             dlCopy: "Copiar",
             dlCopyTitle: "Copiar el SHA-256 completo",
             dlCopied: "¡Copiado!",
-            dlDownload: "Descargar"
+            dlDownload: "Descargar",
+            shotsBtn: "Ver capturas",
+            shotsList: "Barra de Unión rápida en la lista de servidores del juego, con servidores favoritos marcados con estrella",
+            shotsDetails: "Panel de detalles del servidor elegido"
         },
         pt: {
             language: 'Idioma',
@@ -136,7 +142,10 @@ window.I18N = {
             dlCopy: "Copiar",
             dlCopyTitle: "Copiar o SHA-256 completo",
             dlCopied: "Copiado!",
-            dlDownload: "Baixar"
+            dlDownload: "Baixar",
+            shotsBtn: "Ver capturas de tela",
+            shotsList: "Barra de Entrada rápida na lista de servidores do jogo, com servidores favoritos marcados com estrela",
+            shotsDetails: "Painel de detalhes do servidor escolhido"
         },
         fr: {
             language: 'Langue',
@@ -179,7 +188,10 @@ window.I18N = {
             dlCopy: "Copier",
             dlCopyTitle: "Copier le SHA-256 complet",
             dlCopied: "Copié !",
-            dlDownload: "Télécharger"
+            dlDownload: "Télécharger",
+            shotsBtn: "Voir les captures d'écran",
+            shotsList: "Barre Connexion rapide dans la liste des serveurs du jeu, avec les serveurs favoris étoilés",
+            shotsDetails: "Panneau de détails du serveur choisi"
         },
         de: {
             language: 'Sprache',
@@ -222,7 +234,10 @@ window.I18N = {
             dlCopy: "Kopieren",
             dlCopyTitle: "Den vollständigen SHA-256 kopieren",
             dlCopied: "Kopiert!",
-            dlDownload: "Herunterladen"
+            dlDownload: "Herunterladen",
+            shotsBtn: "Screenshots ansehen",
+            shotsList: "Schnellbeitritt-Leiste in der Serverliste des Spiels, mit Lieblingsservern mit Stern",
+            shotsDetails: "Serverdetails des gewählten Servers"
         },
         ru: {
             language: 'Язык',
@@ -265,7 +280,10 @@ window.I18N = {
             dlCopy: "Копировать",
             dlCopyTitle: "Скопировать полный SHA-256",
             dlCopied: "Скопировано!",
-            dlDownload: "Скачать"
+            dlDownload: "Скачать",
+            shotsBtn: "Показать скриншоты",
+            shotsList: "Панель быстрого входа в списке серверов игры, избранные серверы отмечены звёздочкой",
+            shotsDetails: "Панель сведений о выбранном сервере"
         },
         pl: {
             language: 'Język',
@@ -308,7 +326,10 @@ window.I18N = {
             dlCopy: "Kopiuj",
             dlCopyTitle: "Skopiuj pełny SHA-256",
             dlCopied: "Skopiowano!",
-            dlDownload: "Pobierz"
+            dlDownload: "Pobierz",
+            shotsBtn: "Pokaż zrzuty ekranu",
+            shotsList: "Pasek szybkiego dołączania na liście serwerów gry, z ulubionymi serwerami oznaczonymi gwiazdką",
+            shotsDetails: "Panel szczegółów wybranego serwera"
         },
         pirate: {
             language: 'Tongue',
