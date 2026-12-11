@@ -362,7 +362,21 @@ window.I18N = {
             alertLegacyLoad: 'The Legacy hollers be lost at sea. Refresh the page an\' try again.',
             alertNoCalls: 'No hollers match that heading. Add another rank or crew.',
             loadError: 'The Legacy hollers be lost at sea. Refresh the page to try again.',
-            bugReport: "Spot a bug in the riggin'? Send word to {handle} on Discord"
+            bugReport: "Spot a bug in the riggin'? Send word to {handle} on Discord",
+            taglineMods: "Legacy Plunder",
+            tabMods: "Plunder",
+            qjText: "Adds a Quick Join bar to The Isle Legacy's server list: star yer favorite servers to nail 'em to the mast, sail back to yer last server, an' spy yer recent servers an' which ones yer mates be on. The list's filters work quick as a cannon shot, too.",
+            dlHowTo: "How to Stow the Plunder",
+            dlStep1: "Haul down both files: the .pak an' its matchin' .sig.",
+            dlStep2: "Stow both in this hold o' yer The Isle Legacy install:",
+            dlStep3: "If there be no ~mods folder, make one. Keep both file names exactly as they be, then restart the game.",
+            dlCopy: "Nab",
+            dlCopyTitle: "Nab the full SHA-256",
+            dlCopied: "Nabbed!",
+            dlDownload: "Haul Aboard",
+            shotsBtn: "Peek through the spyglass",
+            shotsList: "Quick Join bar in the game's server list, with yer starred favorite servers",
+            shotsDetails: "Server Details panel o' a chosen server"
         }
     }
 };
